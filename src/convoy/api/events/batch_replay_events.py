@@ -11,6 +11,7 @@ from ...models.batch_replay_events_response_200 import BatchReplayEventsResponse
 from ...models.batch_replay_events_response_400 import BatchReplayEventsResponse400
 from ...models.batch_replay_events_response_401 import BatchReplayEventsResponse401
 from ...models.batch_replay_events_response_404 import BatchReplayEventsResponse404
+from ...models.batch_replay_events_response_409 import BatchReplayEventsResponse409
 from ...types import UNSET, Response, Unset
 
 
@@ -95,6 +96,7 @@ def _parse_response(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
     | None
 ):
     if response.status_code == 200:
@@ -117,6 +119,11 @@ def _parse_response(
 
         return response_404
 
+    if response.status_code == 409:
+        response_409 = BatchReplayEventsResponse409.from_dict(response.json())
+
+        return response_409
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -130,6 +137,7 @@ def _build_response(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -162,6 +170,7 @@ def sync_detailed(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
 ]:
     """Batch replay events
 
@@ -189,7 +198,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404]
+        Response[BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404 | BatchReplayEventsResponse409]
     """
 
     kwargs = _get_kwargs(
@@ -240,6 +249,7 @@ def sync(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
     | None
 ):
     """Batch replay events
@@ -268,7 +278,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404
+        BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404 | BatchReplayEventsResponse409
     """
 
     return sync_detailed(
@@ -314,6 +324,7 @@ async def asyncio_detailed(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
 ]:
     """Batch replay events
 
@@ -341,7 +352,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404]
+        Response[BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404 | BatchReplayEventsResponse409]
     """
 
     kwargs = _get_kwargs(
@@ -390,6 +401,7 @@ async def asyncio(
     | BatchReplayEventsResponse400
     | BatchReplayEventsResponse401
     | BatchReplayEventsResponse404
+    | BatchReplayEventsResponse409
     | None
 ):
     """Batch replay events
@@ -418,7 +430,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404
+        BatchReplayEventsResponse200 | BatchReplayEventsResponse400 | BatchReplayEventsResponse401 | BatchReplayEventsResponse404 | BatchReplayEventsResponse409
     """
 
     return (
