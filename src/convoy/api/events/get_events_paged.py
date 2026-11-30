@@ -29,6 +29,7 @@ def _get_kwargs(
     per_page: int | Unset = UNSET,
     prev_page_cursor: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    query_mode: str | Unset = UNSET,
     sort: str | Unset = UNSET,
     source_id: list[str] | Unset = UNSET,
     start_date: str | Unset = UNSET,
@@ -63,6 +64,8 @@ def _get_kwargs(
     params["prev_page_cursor"] = prev_page_cursor
 
     params["query"] = query
+
+    params["queryMode"] = query_mode
 
     params["sort"] = sort
 
@@ -166,6 +169,7 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     prev_page_cursor: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    query_mode: str | Unset = UNSET,
     sort: str | Unset = UNSET,
     source_id: list[str] | Unset = UNSET,
     start_date: str | Unset = UNSET,
@@ -193,6 +197,7 @@ def sync_detailed(
         per_page (int | Unset):
         prev_page_cursor (str | Unset):
         query (str | Unset):
+        query_mode (str | Unset):
         sort (str | Unset):
         source_id (list[str] | Unset):
         start_date (str | Unset):
@@ -217,6 +222,7 @@ def sync_detailed(
         per_page=per_page,
         prev_page_cursor=prev_page_cursor,
         query=query,
+        query_mode=query_mode,
         sort=sort,
         source_id=source_id,
         start_date=start_date,
@@ -243,6 +249,7 @@ def sync(
     per_page: int | Unset = UNSET,
     prev_page_cursor: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    query_mode: str | Unset = UNSET,
     sort: str | Unset = UNSET,
     source_id: list[str] | Unset = UNSET,
     start_date: str | Unset = UNSET,
@@ -271,6 +278,7 @@ def sync(
         per_page (int | Unset):
         prev_page_cursor (str | Unset):
         query (str | Unset):
+        query_mode (str | Unset):
         sort (str | Unset):
         source_id (list[str] | Unset):
         start_date (str | Unset):
@@ -296,6 +304,7 @@ def sync(
         per_page=per_page,
         prev_page_cursor=prev_page_cursor,
         query=query,
+        query_mode=query_mode,
         sort=sort,
         source_id=source_id,
         start_date=start_date,
@@ -316,6 +325,7 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     prev_page_cursor: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    query_mode: str | Unset = UNSET,
     sort: str | Unset = UNSET,
     source_id: list[str] | Unset = UNSET,
     start_date: str | Unset = UNSET,
@@ -343,6 +353,7 @@ async def asyncio_detailed(
         per_page (int | Unset):
         prev_page_cursor (str | Unset):
         query (str | Unset):
+        query_mode (str | Unset):
         sort (str | Unset):
         source_id (list[str] | Unset):
         start_date (str | Unset):
@@ -367,6 +378,7 @@ async def asyncio_detailed(
         per_page=per_page,
         prev_page_cursor=prev_page_cursor,
         query=query,
+        query_mode=query_mode,
         sort=sort,
         source_id=source_id,
         start_date=start_date,
@@ -391,6 +403,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     prev_page_cursor: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    query_mode: str | Unset = UNSET,
     sort: str | Unset = UNSET,
     source_id: list[str] | Unset = UNSET,
     start_date: str | Unset = UNSET,
@@ -419,6 +432,7 @@ async def asyncio(
         per_page (int | Unset):
         prev_page_cursor (str | Unset):
         query (str | Unset):
+        query_mode (str | Unset):
         sort (str | Unset):
         source_id (list[str] | Unset):
         start_date (str | Unset):
@@ -445,6 +459,7 @@ async def asyncio(
             per_page=per_page,
             prev_page_cursor=prev_page_cursor,
             query=query,
+            query_mode=query_mode,
             sort=sort,
             source_id=source_id,
             start_date=start_date,
