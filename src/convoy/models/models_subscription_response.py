@@ -37,6 +37,8 @@ class ModelsSubscriptionResponse:
         endpoint_metadata (DatastoreEndpoint | None | Unset):
         filter_config (DatastoreFilterConfiguration | None | Unset):
         function (None | str | Unset):
+        has_event_type_filters (bool | Unset): HasEventTypeFilters indicates whether the subscription list found a
+            configured per-event-type rule.
         name (str | Unset):
         project_id (str | Unset):
         rate_limit_config (DatastoreRateLimitConfiguration | None | Unset):
@@ -55,6 +57,7 @@ class ModelsSubscriptionResponse:
     endpoint_metadata: DatastoreEndpoint | None | Unset = UNSET
     filter_config: DatastoreFilterConfiguration | None | Unset = UNSET
     function: None | str | Unset = UNSET
+    has_event_type_filters: bool | Unset = UNSET
     name: str | Unset = UNSET
     project_id: str | Unset = UNSET
     rate_limit_config: DatastoreRateLimitConfiguration | None | Unset = UNSET
@@ -126,6 +129,8 @@ class ModelsSubscriptionResponse:
         else:
             function = self.function
 
+        has_event_type_filters = self.has_event_type_filters
+
         name = self.name
 
         project_id = self.project_id
@@ -181,6 +186,8 @@ class ModelsSubscriptionResponse:
             field_dict["filter_config"] = filter_config
         if function is not UNSET:
             field_dict["function"] = function
+        if has_event_type_filters is not UNSET:
+            field_dict["has_event_type_filters"] = has_event_type_filters
         if name is not UNSET:
             field_dict["name"] = name
         if project_id is not UNSET:
@@ -313,6 +320,8 @@ class ModelsSubscriptionResponse:
 
         function = _parse_function(d.pop("function", UNSET))
 
+        has_event_type_filters = d.pop("has_event_type_filters", UNSET)
+
         name = d.pop("name", UNSET)
 
         project_id = d.pop("project_id", UNSET)
@@ -394,6 +403,7 @@ class ModelsSubscriptionResponse:
             endpoint_metadata=endpoint_metadata,
             filter_config=filter_config,
             function=function,
+            has_event_type_filters=has_event_type_filters,
             name=name,
             project_id=project_id,
             rate_limit_config=rate_limit_config,
